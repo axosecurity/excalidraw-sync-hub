@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Essential Meta Tags -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    
+    <!-- SEO Meta Tags -->
+    <title>Excalidraw Sync Hub | Automated GitHub Sync with AI Conflict Resolution</title>
+    <meta name="description" content="Auto-sync Excalidraw diagrams to GitHub with AI-powered conflict resolution. Real-time file watching, smart merge, lock system. Zero manual git commands.">
+    <meta name="keywords" content="excalidraw, github sync, auto-sync, AI conflict resolution, file sync, diagram management, git automation, open source">
+    <meta name="author" content="Axo Security">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    
+    <!-- Open Graph Tags (Social Media) -->
+    <meta property="og:title" content="Excalidraw Sync Hub - AI-Powered GitHub Sync">
+    <meta property="og:description" content="Automatically sync Excalidraw diagrams to GitHub. AI resolves conflicts intelligently. Real-time monitoring, smart merge, team-ready.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://axosecurity.github.io/excalidraw-sync-hub/">
+    <meta property="og:image" content="https://raw.githubusercontent.com/axosecurity/excalidraw-sync-hub/main/docs/FLOWCHART.excalidraw">
+    <meta property="og:site_name" content="Excalidraw Sync Hub">
+    
+    <!-- Twitter Card Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Excalidraw Sync Hub - AI-Powered GitHub Sync">
+    <meta name="twitter:description" content="Auto-sync Excalidraw diagrams to GitHub with AI conflict resolution. No manual git commands. Production ready.">
+    <meta name="twitter:image" content="https://raw.githubusercontent.com/axosecurity/excalidraw-sync-hub/main/docs/FLOWCHART.excalidraw">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://axosecurity.github.io/excalidraw-sync-hub/">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='75'>🎨</text></svg>">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #7c3aed;
+            --secondary: #0891b2;
+            --success: #16a34a;
+            --danger: #dc2626;
+            --warning: #f59e0b;
+            --dark: #1f2937;
+            --light: #f9fafb;
+            --border: #e5e7eb;
+            --text: #111827;
+            --text-muted: #6b7280;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--light);
+            overflow-x: hidden;
+        }
+        
+        /* Navigation */
+        nav {
+            background: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        nav a {
+            margin-left: 2rem;
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--primary);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 900;
+            line-height: 1.1;
+        }
+        
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+        
+        .btn {
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: 600;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: white;
+            color: var(--primary);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        .btn-secondary {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 4rem 2rem;
+            background: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--text);
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .feature-card {
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 0.75rem;
+            border-left: 4px solid var(--primary);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+            color: var(--primary);
+        }
+        
+        .feature-card p {
+            color: var(--text-muted);
+        }
+        
+        /* Benefits Section */
+        .benefits {
+            padding: 4rem 2rem;
+            background: var(--light);
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .benefit-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .benefit-checkmark {
+            color: var(--success);
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .benefit-item h4 {
+            margin-bottom: 0.5rem;
+        }
+        
+        .benefit-item p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+        
+        /* How It Works */
+        .how-it-works {
+            padding: 4rem 2rem;
+            background: white;
+        }
+        
+        .timeline {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .timeline-item {
+            text-align: center;
+            position: relative;
+        }
+        
+        .timeline-number {
+            background: var(--primary);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.25rem;
+            margin: 0 auto 1rem;
+        }
+        
+        .timeline-item h4 {
+            margin-bottom: 0.5rem;
+        }
+        
+        .timeline-item p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+        
+        /* Comparison */
+        .comparison {
+            padding: 4rem 2rem;
+            background: var(--light);
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .comparison-table th,
+        .comparison-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .comparison-table th {
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+        }
+        
+        .comparison-table tr:hover {
+            background: var(--light);
+        }
+        
+        .comparison-table .checkmark {
+            color: var(--success);
+            font-weight: bold;
+        }
+        
+        .comparison-table .cross {
+            color: var(--danger);
+            font-weight: bold;
+        }
+        
+        /* Pros Section */
+        .pros {
+            padding: 4rem 2rem;
+            background: white;
+        }
+        
+        .pros-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .pro-card {
+            background: linear-gradient(135deg, var(--light) 0%, white 100%);
+            padding: 2rem;
+            border-radius: 0.75rem;
+            border: 2px solid var(--border);
+            transition: all 0.3s;
+        }
+        
+        .pro-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(124, 58, 237, 0.1);
+        }
+        
+        .pro-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+            font-size: 1.1rem;
+        }
+        
+        .pro-card p {
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+        
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .cta-section p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+        
+        /* Stats */
+        .stats {
+            padding: 4rem 2rem;
+            background: var(--light);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 0.75rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            color: var(--primary);
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: var(--text-muted);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        footer a {
+            color: var(--secondary);
+            text-decoration: none;
+        }
+        
+        footer a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .section-title {
+                font-size: 1.75rem;
+            }
+            
+            nav a {
+                display: none;
+            }
+        }
+        
+        /* Code Highlight */
+        .code-block {
+            background: var(--dark);
+            color: #e0e0e0;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            margin: 1rem 0;
+        }
+        
+        .code-block code {
+            color: #4ade80;
+        }
+        
+        /* Badge */
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: var(--secondary);
+            color: white;
+            border-radius: 1rem;
+            font-size: 0.85rem;
+            margin-right: 0.5rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <a href="#" class="logo">🎨 Excalidraw Sync Hub</a>
+            <div>
+                <a href="#features">Features</a>
+                <a href="#howItWorks">How It Works</a>
+                <a href="#pros">Why Choose</a>
+                <a href="https://github.com/axosecurity/excalidraw-sync-hub">GitHub</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>🎨 Excalidraw Sync Hub</h1>
+            <p>Automatically sync your Excalidraw diagrams to GitHub with AI-powered conflict resolution. Real-time file watching, intelligent merge, zero manual git commands.</p>
+            <div class="cta-buttons">
+                <a href="https://github.com/axosecurity/excalidraw-sync-hub#quick-start" class="btn btn-primary">Get Started</a>
+                <a href="https://github.com/axosecurity/excalidraw-sync-hub" class="btn btn-secondary">View on GitHub</a>
+            </div>
+            <div style="margin-top: 2rem;">
+                <span class="badge">AI-Powered</span>
+                <span class="badge">Open Source</span>
+                <span class="badge">Production Ready</span>
+                <span class="badge">Team Ready</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Features -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">⚡ Key Features</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🔄</div>
+                    <h3>Real-Time Sync</h3>
+                    <p>Detects Excalidraw file changes instantly (< 100ms) and automatically syncs to GitHub.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI Conflict Resolution</h3>
+                    <p>Intelligent conflict resolver using Google Gemini AI. Tries 3 strategies automatically.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📝</div>
+                    <h3>Smart JSON Merge</h3>
+                    <p>Understands Excalidraw JSON structure, not just lines. Preserves all edits intelligently.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Lock File System</h3>
+                    <p>Prevents race conditions. Automatic stale lock recovery after 60 seconds.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👥</div>
+                    <h3>Team Ready</h3>
+                    <p>Multiple users can work simultaneously without manual conflict resolution.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚙️</div>
+                    <h3>Zero Configuration</h3>
+                    <p>Works out of the box. Easy installer checks all dependencies automatically.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="benefits">
+        <div class="container">
+            <h2 class="section-title">✅ Why You'll Love It</h2>
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <div class="benefit-checkmark">✓</div>
+                    <div>
+                        <h4>No Manual Git Commands</h4>
+                        <p>Everything happens automatically. Focus on creating, not managing git.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-checkmark">✓</div>
+                    <div>
+                        <h4>Intelligent Conflict Handling</h4>
+                        <p>AI resolves divergent branches. No blocked workflows or manual intervention.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-checkmark">✓</div>
+                    <div>
+                        <h4>Team Collaboration</h4>
+                        <p>Multiple team members sync their own instances without conflicts.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-checkmark">✓</div>
+                    <div>
+                        <h4>Real-Time Updates</h4>
+                        <p>Changes pushed every 3 minutes or instantly on demand.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-checkmark">✓</div>
+                    <div>
+                        <h4>Data Safety</h4>
+                        <p>Smart merge preserves all edits. No data loss risk.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-checkmark">✓</div>
+                    <div>
+                        <h4>Production Ready</h4>
+                        <p>Thoroughly tested, well-documented, and battle-hardened.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="howItWorks">
+        <div class="container">
+            <h2 class="section-title">🚀 How It Works</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-number">1</div>
+                    <h4>File Detection</h4>
+                    <p>Real-time file watcher monitors your .excalidraw file</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-number">2</div>
+                    <h4>Debounce</h4>
+                    <p>Groups edits together (default 3 minutes)</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-number">3</div>
+                    <h4>Smart Push</h4>
+                    <p>Automatically pulls & pushes to GitHub</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-number">4</div>
+                    <h4>AI Conflict Resolution</h4>
+                    <p>If conflicts detected, AI resolves them automatically</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pros Section -->
+    <section class="pros" id="pros">
+        <div class="container">
+            <h2 class="section-title">💎 Advantages Over Competitors</h2>
+            <div class="pros-grid">
+                <div class="pro-card">
+                    <h3>🤖 AI-Powered</h3>
+                    <p>Uses Google Gemini AI for intelligent conflict resolution. Learns and adapts from each conflict.</p>
+                </div>
+                <div class="pro-card">
+                    <h3>📊 Smart Merge</h3>
+                    <p>Understands Excalidraw JSON structure. Merges by element ID, not text lines. Preserves all work.</p>
+                </div>
+                <div class="pro-card">
+                    <h3>🔄 Automatic Retry</h3>
+                    <p>2 automatic recovery attempts before AI escalation. Most conflicts resolved without AI.</p>
+                </div>
+                <div class="pro-card">
+                    <h3>👥 Lock System</h3>
+                    <p>Prevents simultaneous pushes from different team members. Automatic timeout recovery.</p>
+                </div>
+                <div class="pro-card">
+                    <h3>📚 Comprehensive Docs</h3>
+                    <p>7 different guides for different audiences. Visual flowchart included. Production-grade documentation.</p>
+                </div>
+                <div class="pro-card">
+                    <h3>⚡ Zero Setup Friction</h3>
+                    <p>Automated installer checks everything. Color-coded output. Suggests exact fixes if issues found.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section class="comparison">
+        <div class="container">
+            <h2 class="section-title">📊 Feature Comparison</h2>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>Excalidraw Sync Hub</th>
+                        <th>Manual Git</th>
+                        <th>Basic File Sync</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Auto-Sync</strong></td>
+                        <td><span class="checkmark">✓</span></td>
+                        <td><span class="cross">✗</span></td>
+                        <td><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Conflict Resolution</strong></td>
+                        <td><span class="checkmark">✓ AI-Powered</span></td>
+                        <td><span class="cross">✗ Manual</span></td>
+                        <td><span class="cross">✗ None</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>JSON-Aware Merge</strong></td>
+                        <td><span class="checkmark">✓</span></td>
+                        <td><span class="cross">✗</span></td>
+                        <td><span class="cross">✗</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Team Ready</strong></td>
+                        <td><span class="checkmark">✓ Lock System</span></td>
+                        <td><span class="cross">✗</span></td>
+                        <td><span class="cross">✗</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Real-Time Detection</strong></td>
+                        <td><span class="checkmark">✓ &lt; 100ms</span></td>
+                        <td><span class="cross">✗ Manual</span></td>
+                        <td><span class="checkmark">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Background Sync</strong></td>
+                        <td><span class="checkmark">✓ Continuous</span></td>
+                        <td><span class="cross">✗</span></td>
+                        <td><span class="cross">✗</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Documentation</strong></td>
+                        <td><span class="checkmark">✓ Extensive</span></td>
+                        <td><span class="checkmark">✓ Standard</span></td>
+                        <td><span class="cross">✗</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Open Source</strong></td>
+                        <td><span class="checkmark">✓</span></td>
+                        <td><span class="checkmark">✓</span></td>
+                        <td><span class="checkmark">✓</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Statistics -->
+    <section class="stats">
+        <div class="container">
+            <h2 class="section-title">📈 By The Numbers</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">&lt;100ms</div>
+                    <div class="stat-label">File Detection Speed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">AI Resolution Strategies</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">7</div>
+                    <div class="stat-label">Documentation Guides</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">0</div>
+                    <div class="stat-label">Manual Git Commands Needed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">478</div>
+                    <div class="stat-label">Lines of Well-Commented Code</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">12</div>
+                    <div class="stat-label">Features Implemented</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Stop Manual Syncing?</h2>
+            <p>Get started in 2 minutes. Zero configuration needed.</p>
+            <div class="cta-buttons">
+                <a href="https://github.com/axosecurity/excalidraw-sync-hub#quick-start" class="btn btn-primary" style="color: var(--primary);">Start Now</a>
+                <a href="https://github.com/axosecurity/excalidraw-sync-hub/blob/main/docs/README.md" class="btn btn-secondary">Read Full Docs</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>
+                <strong>Excalidraw Sync Hub</strong> | 
+                <a href="https://github.com/axosecurity/excalidraw-sync-hub">GitHub</a> | 
+                <a href="https://github.com/axosecurity">Axo Security</a>
+            </p>
+            <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;">
+                AI-powered GitHub sync for Excalidraw diagrams. Open source, production ready, team friendly.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Schema.org Markup (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Excalidraw Sync Hub",
+        "description": "Automatically sync Excalidraw diagrams to GitHub with AI-powered conflict resolution",
+        "url": "https://github.com/axosecurity/excalidraw-sync-hub",
+        "author": {
+            "@type": "Organization",
+            "name": "Axo Security"
+        },
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Linux, macOS, Windows",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "softwareVersion": "1.0.0",
+        "isAccessibleForFree": true,
+        "downloadUrl": "https://github.com/axosecurity/excalidraw-sync-hub",
+        "keywords": "excalidraw, github, sync, AI, conflict resolution, automation"
+    }
+    </script>
+</body>
+</html>

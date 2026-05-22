@@ -1,0 +1,18 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "agent": {
+    "git_conflict_resolver": {
+      "model": "google/gemini-2.5-flash",
+      "mode": "subagent",
+      "description": "Resolves git divergent branch conflicts using rebase or merge strategies. Use when git pull fails with 'divergent branches' error.",
+      "permission": {
+        "bash": "allow",
+        "edit": "allow",
+        "read": "allow"
+      }
+    }
+  },
+  "skills": {
+    "paths": [".opencode/skills"]
+  }
+}

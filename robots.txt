@@ -1,0 +1,15 @@
+# Robots.txt for Excalidraw Sync Hub
+User-agent: *
+Allow: /
+Disallow: /config/
+Disallow: /.github/
+Disallow: /src/
+
+# Allow search engines to crawl documentation
+Allow: /docs/
+
+# Sitemap
+Sitemap: https://axosecurity.github.io/excalidraw-sync-hub/sitemap.xml
+
+# Crawl delay for respectful indexing
+Crawl-delay: 1
